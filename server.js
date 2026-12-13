@@ -7,13 +7,9 @@ const Post = require('./models/Post');
 const app = express();
 const PORT = process.env.PORT;
 
-// var origins = [
-//     "https://frontend-blogadmin.vercel.app",
-//     "https://blog.lucilua.com.br"
-// ]
+app.set('trust proxy', 1);
 
 if (process.env.NODE_ENV != 'production') {
-    // origins.push('http://localhost:3000')
     console.log('dev mode')
 } else {
     console.log('prod mode')
@@ -194,6 +190,7 @@ app.get('/api/posts', async (req, res) => {
     try {
         const posts = await Post.find().sort({ createdAt: -1 });
         res.json(posts);
+        console.log(`GET: ${req.ip}`)
     } catch (err) {
         console.error('Erro ao consultar post:', err);
 
