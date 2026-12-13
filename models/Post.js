@@ -1,14 +1,52 @@
+
 const mongoose = require('mongoose');
 
 const PostSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  slug: { type: String, required: true, unique: true },
-  excerpt: { type: String, required: true },
-  author: { type: String, required: true },
-  capa: { type: String },
-  content: { type: String, required: true },
-  createdAt: { type: Date, default: Date.now },
-  updatedAt: { type: Date, default: Date.now }
+    title: {
+        type: String,
+        required: true,
+        trim: true,
+        maxlength: 200
+    },
+
+    slug: {
+        type: String,
+        required: true,
+        unique: true,
+        trim: true,
+        maxlength: 200
+    },
+
+    excerpt: {
+        type: String,
+        required: true,
+        trim: true,
+        maxlength: 1000
+    },
+
+    author: {
+        type: String,
+        required: true,
+        trim: true,
+        maxlength: 100
+    },
+
+    capa: {
+        type: String,
+        trim: true,
+        maxlength: 2048,
+        default: ''
+    },
+
+    content: {
+        type: String,
+        required: true,
+        maxlength: 100000
+    }
+
+}, {
+    timestamps: true,
+    strict: 'throw'
 });
 
 module.exports = mongoose.model('Post', PostSchema);
