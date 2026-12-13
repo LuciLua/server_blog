@@ -330,7 +330,7 @@ app.put(
                     $set: req.body
                 },
                 {
-                    new: true,
+                    returnDocument: 'after',
                     runValidators: true,
                     strict: 'throw'
                 }
